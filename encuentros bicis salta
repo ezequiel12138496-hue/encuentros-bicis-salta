@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuentros en Bicicleta - Salta, Argentina</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: linear-gradient(to bottom, #87CEEB, #228B22); color: #333; }
+        header { background: #228B22; color: white; text-align: center; padding: 20px; }
+        section { max-width: 800px; margin: 20px auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h2 { color: #228B22; }
+        .anuncio { margin-bottom: 20px; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+        .map { height: 300px; width: 100%; }
+        button { background: #228B22; color: white; border: none; padding: 10px; cursor: pointer; border-radius: 5px; }
+        button:hover { background: #1e6b1e; }
+        input, textarea { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; }
+        .sugerencias { list-style: none; padding: 0; }
+        .sugerencias li { background: #f9f9f9; margin: 5px 0; padding: 10px; border-radius: 5px; }
+        footer { text-align: center; padding: 20px; background: #228B22; color: white; }
+        .hidden { display: none; }
+        .social { margin-top: 20px; }
+        .social a { margin: 0 10px; color: white; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Encuentros en Bicicleta - Salta, Argentina</h1>
+        <p>¡Únete a paseos en bici por la hermosa ciudad de Salta! Respeta las reglas y disfruta.</p>
+    </header>
+
+    <section id="reglas">
+        <h2>Reglas de Respeto y Comportamiento</h2>
+        <ul>
+            <li>Respeta a todos los participantes, sin importar edad, género o nivel de ciclismo.</li>
+            <li>Mantén un comportamiento adecuado: no agresiones, no dejes basura, y sigue las normas de tránsito.</li>
+            <li>Usa casco y equipo de seguridad. No excedas límites de velocidad.</li>
+            <li>Si tienes sugerencias, úsalas en la caja de abajo. ¡Divirtámonos!</li>
+        </ul>
+    </section>
+
+    <section id="anuncios">
+        <h2>Anuncios de Encuentros</h2>
+        <p>Solo el administrador puede crear anuncios. Si eres tú, ingresa la contraseña:</p>
+        <input type="password" id="adminPass" placeholder="Contraseña">
+        <button onclick="checkAdmin()">Acceder</button>
+        <div id="adminPanel" class="hidden">
+            <h3>Crear Nuevo Anuncio</h3>
+            <input type="text" id="lugar" placeholder="Lugar (ej. Cerro San Bernardo)">
+            <input type="datetime-local" id="fecha" placeholder="Fecha y hora">
+            <textarea id="descripcion" placeholder="Descripción"></textarea>
+            <button onclick="crearAnuncio()">Crear Anuncio</button>
+        </div>
+        <div id="listaAnuncios"></div>
+    </section>
+
+    <section id="sugerencias">
+        <h2>Caja de Sugerencias</h2>
+        <textarea id="sugerenciaTexto" placeholder="Escribe tu sugerencia aquí..."></textarea>
+        <button onclick="agregarSugerencia()">Enviar Sugerencia</button>
+        <ul id="listaSugerencias" class="sugerencias"></ul>
+    </section>
+
+    <section id="eventos">
+        <h2>Próximos Eventos</h2>
+        <p>Calendario simple: Próximo encuentro en [Lugar] el [Fecha]. ¡Confirma asistencia arriba!</p>
+        <!-- Aquí podrías integrar un calendario real si quieres -->
+    </section>
+
+    <section id="mapas">
+        <h2>Lugares Populares en Salta</h2>
+        <div class="anuncio">
+            <h3>Cerro San Bernardo</h3>
+            <iframe class="map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3560.0!2d-65.4!3d-24.8!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDQ4JzAwLjAiUyA2NcKwMjQnMDAuMCJX!5e0!3m2!1ses!2sar!4v1234567890" allowfullscreen></iframe>
+        </div>
+        <div class="anuncio">
+            <h3>Monumento a Güemes</h3>
+            <iframe class="map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3560.0!2d-65.4!3d-24.8!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDQ4JzAwLjAiUyA2NcKwMjQnMDAuMCJX!5e0!3m2!1ses!2sar!4v1234567890" allowfullscreen></iframe>
+        </div>
+        <!-- Agrega más mapas si quieres -->
+    </section>
+
+    <section class="social">
+        <h2>Únete a Nuestro Grupo</h2>
+        <p>Comparte en redes y únete a nuestro WhatsApp/Telegram: <a href="https://wa.me/5491234567890">WhatsApp</a> | <a href="https://t.me/encuentrossalta">Telegram</a></p>
+        <a href="https://www.facebook.com/sharer/sharer.php?u=https://tu-sitio.github.io">Facebook</a>
+        <a href="https://twitter.com/intent/tweet?url=https://tu-sitio.github.io&text=Encuentros en bici en Salta!">Twitter</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 Encuentros en Bicicleta Salta. Contacto: tuemail@ejemplo.com</p>
+    </footer>
+
+    <script>
+        const adminPassword = "tucontraseña"; // Cambia esto por una contraseña segura
+        let anuncios = JSON.parse(localStorage.getItem('anuncios')) || [];
+        let sugerencias = JSON.parse(localStorage.getItem('sugerencias')) || [];
+
+        function checkAdmin() {
+            if (document.getElementById('adminPass').value === adminPassword) {
+                document.getElementById('adminPanel').classList.remove('hidden');
+            } else {
+                alert('Contraseña incorrecta');
+            }
+        }
+
+        function crearAnuncio() {
+            const lugar = document.getElementById('lugar').value;
+            const fecha = document.getElementById('fecha').value;
+            const descripcion = document.getElementById('descripcion').value;
+            if (lugar && fecha && descripcion) {
+                anuncios.push({ lugar, fecha, descripcion, asistentes: 0 });
+                localStorage.setItem('anuncios', JSON.stringify(anuncios));
+                renderAnuncios();
+                document.getElementById('lugar').value = '';
+                document.getElementById('fecha').value = '';
+                document.getElementById('descripcion').value = '';
+            }
+        }
+
+        function renderAnuncios() {
+            const lista = document.getElementById('listaAnuncios');
+            lista.innerHTML = '';
+            anuncios.forEach((anuncio, index) => {
+                lista.innerHTML += `
+                    <div class="anuncio">
+                        <h3>${anuncio.lugar}</h3>
+                        <p>${anuncio.fecha}</p>
+                        <p>${anuncio.descripcion}</p>
+                        <p>Asistentes: ${anuncio.asistentes}</p>
+                        <button onclick="confirmarAsistencia(${index})">Confirmar Asistencia</button>
+                    </div>
+                `;
+            });
+        }
+
+        function confirmarAsistencia(index) {
+            anuncios[index].asistentes++;
+            localStorage.setItem('anuncios', JSON.stringify(anuncios));
+            renderAnuncios();
+        }
+
+        function agregarSugerencia() {
+            const texto = document.getElementById('sugerenciaTexto').value;
+            if (texto) {
+                sugerencias.push(texto);
+                localStorage.setItem('sugerencias', JSON.stringify(sugerencias));
+                renderSugerencias();
+                document.getElementById('sugerenciaTexto').value = '';
+            }
+        }
+
+        function renderSugerencias() {
+            const lista = document.getElementById('listaSugerencias');
+            lista.innerHTML = '';
+            sugerencias.forEach(sug => {
+                lista.innerHTML += `<li>${sug}</li>`;
+            });
+        }
+
+        renderAnuncios();
+        renderSugerencias();
+    </script>
+</body>
+</html>
